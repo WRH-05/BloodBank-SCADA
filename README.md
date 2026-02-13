@@ -16,7 +16,7 @@ The system is designed to monitor and manage blood bank environmental conditions
   - Remote activation of the cooling system (simulated via LED).
   - Remote inventory adjustments via the Node-RED dashboard.
 - **Multi-Level Alarms:** 
-  - Local buzzer triggers when temperature thresholds (2°C - 6°C) are breached.
+  - Local buzzer triggers when temperature thresholds (0°C - 6°C) are breached.
   - Visual alerts on the SCADA dashboard.
 - **Visual Feedback:** Real-time data display on a 16x2 I2C LCD.
 
