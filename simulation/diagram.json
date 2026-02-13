@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 4.7, "left": -5, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": 19.5,
+      "left": 148.2,
+      "attrs": { "temperature": "2.8", "humidity": "45" }
+    },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -22.4,
+      "left": 264.8,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -132,
+      "left": -75,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 121.4,
+      "left": -182.4,
+      "attrs": { "color": "green", "xray": "1", "key": "1", "bounce": "1" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn2",
+      "top": 54.2,
+      "left": -182.4,
+      "attrs": { "color": "red", "xray": "1", "key": "2" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -118.8,
+      "left": 119,
+      "attrs": { "color": "red", "flip": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "dht1:SDA", "esp:D15", "magenta", [ "v0" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "lcd1:VCC", "esp:3V3", "red", [ "h-38.4", "v144.1" ] ],
+    [ "lcd1:SDA", "esp:D21", "cyan", [ "h-57.6", "v-57.4", "h-96", "v96" ] ],
+    [ "lcd1:SCL", "esp:D22", "cyan", [ "h-48", "v-86.1", "h-96", "v86.4" ] ],
+    [ "bz1:1", "esp:GND.2", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:D13", "gold", [ "v0" ] ],
+    [ "lcd1:GND", "esp:GND.1", "black", [ "h-28.8", "v144" ] ],
+    [ "btn1:2.r", "esp:GND.2", "black", [ "h0.2", "v19.4" ] ],
+    [ "btn2:2.r", "esp:GND.2", "black", [ "h48.2", "v67.5" ] ],
+    [ "btn1:1.r", "esp:D12", "green", [ "v0" ] ],
+    [ "btn2:1.r", "esp:D14", "green", [ "h57.8", "v57.5" ] ],
+    [ "led1:C", "lcd1:GND", "black", [ "v0" ] ],
+    [ "led1:A", "esp:D2", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
